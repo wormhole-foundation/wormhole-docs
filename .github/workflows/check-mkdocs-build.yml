@@ -1,47 +1,45 @@
-name: CheckMkDocsBuild
+# This CI workflow was adapted from (and inspired by) [PaperMoon](https://papermoon.io/)’s MkDocs workflows previously used for Wormhole Docs. 
+# Original reference implementation: https://github.com/papermoonio/workflows/blob/main/.github/workflows/core-pr-mkdocs-build.yml
+
+name: PR Docs Build
+
 on:
-  # Trigger the workflow on a new pull request on main
-  pull_request_target:
-    branches:
-      - main
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
-  build-docs-site:
+  build-docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          python-version: '3.10.12'
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Allow to move dotfiles
-        run: |
-          # move also dotfile with *
-          shopt -s dotglob
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.10'
 
-      - name: Clone Wormhole MKDocs
-        run: |
-          # clone mkdocs repo locally
-          git clone https://${{ secrets.REPO_SCOPED_TOKEN }}@github.com/papermoonio/wormhole-mkdocs.git
+      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
 
-      - name: Update wormhole-docs content in the mkdocs-repository
+      - uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          key: mkdocs-material-${{ env.cache_id }}
+          path: .cache
+          restore-keys: |
+            mkdocs-material-
+
+      - name: Install System Dependencies
         run: |
-          # update the wormhole-docs submodule
-          # running this command on the branch associated with the PR will test the workflow using the latest commits
-          git submodule update --remote
+          sudo apt-get update
+          sudo apt-get install -y python3-dev build-essential
 
       - name: Install pip requirements
         run: |
-          cd wormhole-mkdocs
-          # upgrade pip
-          pip3 install --upgrade pip setuptools==65.7.0
-          # install dependencies quietly
-          pip3 install -r requirements.txt &> /dev/null && echo "Dependencies installed" || echo "Error while installing dependencies"
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install -r requirements.txt
 
-      - name: Build mkdocs
-        run: |
-          cd wormhole-mkdocs
-          # change destination build folder in mkdocs YAML to local site/
-          sed -i 's/site_dir.*/site_dir: site/' mkdocs.yml
-          # build project
-          python3 -m mkdocs build
+      - name: Build Docs
+        run: mkdocs build --strict

@@ -1,0 +1,25 @@
+{
+  "title": "HyperCore",
+  "homepage": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore",
+  "devDocs": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore",
+  "testnet": {
+    "name": "Testnet",
+    "id": "20000"
+  },
+  "mainnet": {
+    "name": "Mainnet",
+    "id": "20000"
+  },
+  "products": {
+    "multigov": {
+      "mainnet": true,
+      "testnet": true,
+      "devnet": true
+    },
+    "connect": {
+      "mainnet": true,
+      "testnet": true,
+      "devnet": false
+    }
+  }
+}

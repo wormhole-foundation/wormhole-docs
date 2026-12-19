@@ -1,0 +1,12 @@
+[
+    {
+        "title": "Deploy MultiGov to the Hub and Spoke Chains of Your Choice",
+        "content": "**→** [Deploy to EVM chains](/docs/products/multigov/guides/deploy-to-evm/)  \n**→** [Deploy to Solana](/docs/products/multigov/guides/deploy-to-solana/)",
+        "icon": ":fontawesome-solid-1:"
+    },
+    {
+        "title": "[Create a Treasury Management Proposal](/docs/products/multigov/tutorials/treasury-proposal/)",
+        "content": "Walk through a real example of creating and executing a cross-chain proposal.",
+        "icon": ":fontawesome-solid-2:"
+    }
+]

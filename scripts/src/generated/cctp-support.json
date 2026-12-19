@@ -1,0 +1,39 @@
+{
+  "Mainnet": [
+    "Aptos",
+    "Arbitrum",
+    "Avalanche",
+    "Base",
+    "Codex",
+    "Ethereum",
+    "HyperEVM",
+    "Ink",
+    "Linea",
+    "Monad",
+    "Optimism",
+    "Plume",
+    "Polygon",
+    "SeiEVM",
+    "Solana",
+    "Sonic",
+    "Sui",
+    "Unichain",
+    "World Chain"
+  ],
+  "Testnet": [
+    "Aptos",
+    "Arbitrum",
+    "Avalanche",
+    "Base",
+    "Ethereum",
+    "Ink",
+    "Linea",
+    "Monad",
+    "Optimism",
+    "Polygon",
+    "SeiEVM",
+    "Solana",
+    "Unichain"
+  ],
+  "Devnet": []
+}

@@ -1,0 +1,13 @@
+{
+    "6": {
+        "networkName": "Avalanche testnet fuji",
+        "CrossChainSender": "0x1Cac52a183D02F9002fdb37b13eC2fAB950d44E3",
+        "deployedAt": "2024-08-30T12:13:47.464Z",
+        "CrossChainReceiver": "0x9A523a34B09D0fB64c91E7BE1e423BD51696ce63"
+    },
+    "10004": {
+        "networkName": "Base Sepolia",
+        "deployedAt": "2025-12-31T15:25:46.420Z",
+        "CrossChainSender": "0xD720BFF42a0960cfF1118454A907a44dB358f2b1"
+    }
+}

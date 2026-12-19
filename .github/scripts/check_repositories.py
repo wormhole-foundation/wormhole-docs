@@ -3,9 +3,17 @@ import json
 from urllib.parse import urlparse
 import sys
 import yaml
+import re
 
 def normalize_version(version):
-    """Normalize version strings by removing leading 'v' if present."""
+    """Normalize version strings by extracting a semver-like substring."""
+    if not version:
+        return version
+
+    version = version.strip()
+    match = re.search(r"\d+(?:\.\d+){0,2}(?:[-+][0-9A-Za-z.-]+)?", version)
+    if match:
+        return match.group(0)
     if version.startswith("v"):
         return version[1:]
     return version
@@ -54,6 +62,9 @@ def check_releases(releases_source_file):
             continue
 
         latest_version = get_latest_release(repo_url)
+        if not latest_version:
+            print(f"Skipping repository with no releases: {name} ({repo_url})")
+            continue
 
         normalized_current = normalize_version(current_version)
         normalized_latest = normalize_version(latest_version)
@@ -94,4 +105,4 @@ def main(releases_source_file):
 
 
 if __name__ == "__main__":
-    main("variables.yml")
+    main("docs/variables.yml")
