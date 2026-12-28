@@ -29,7 +29,7 @@
 | Plume | 55 | ✅ | ✅ | - | - |
 | XRPL-EVM | 57 | ✅ | ✅ | - | - |
 | Plasma | 58 | ✅ | ✅ | - | - |
-| CreditCoin | 59 | ✅ | ✅ | - | - |
+| CTC Chain | 59 | ✅ | ✅ | - | - |
 | Moca | 63 | ✅ | ✅ | - | - |
 | MegaETH | 64 | ✅ | ✅ | - | - |
 | 0G (Zero Gravity) | 67 | ✅ | ✅ | - | - |
