@@ -138,7 +138,7 @@ Before you begin, make sure you have the following:
         npx tsc --init
         ```
 
-        Make sure your `tsconfig.json` includes the following settings:
+        For this CommonJS example, include the following settings in `tsconfig.json`. If `tsc --init` enabled `verbatimModuleSyntax`, set it to `false` so TypeScript can transform the example’s imports to CommonJS.
 
         ```json 
         {
@@ -147,6 +147,7 @@ Before you begin, make sure you have the following:
                 "target": "es2020",
                 // Use esnext if you configured your package.json with type: "module"
                 "module": "commonjs",
+                "verbatimModuleSyntax": false,
                 "esModuleInterop": true,
                 "forceConsistentCasingInFileNames": true,
                 "strict": true,
