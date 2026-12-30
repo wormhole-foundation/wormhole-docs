@@ -18,11 +18,18 @@
       "description": "OP Sepolia Etherscan"
     }
   ],
-  "faucet": {
-    "url": "https://console.optimism.io/faucet",
-    "token": "ETH",
-    "description": "Superchain Faucet"
-  },
+  "faucet": [
+    {
+      "url": "https://console.optimism.io/faucet",
+      "token": "ETH",
+      "description": "Superchain Faucet"
+    },
+    {
+      "url": "https://faucet.circle.com/",
+      "token": "USDC",
+      "description": "Circle Faucet"
+    }
+  ],
   "products": {
     "tokenBridge": {
       "mainnet": false,

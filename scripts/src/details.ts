@@ -306,22 +306,27 @@ export function generateTestnetFaucetsTable(dc: types.DocChain[]): string {
 
     for (const c of chains) {
       for (const t of c.testnets) {
-        // Require a real faucet URL; otherwise skip the row
-        const faucetUrl = t.extraDetails?.faucet?.url?.trim();
-        if (!faucetUrl) continue;
-
-        const token = t.extraDetails?.faucet?.token ?? 'N/A';
-        const faucetDesc = t.extraDetails?.faucet?.description ?? 'Faucet';
         const title = t.extraDetails?.title ?? t.name;
+        // A chain can list one faucet or several (for example, native gas and USDC)
+        const faucets = [t.extraDetails?.faucet ?? []].flat();
 
-        tableBody.push(
-          `<tr>
+        for (const faucet of faucets) {
+          // Require a real faucet URL; otherwise skip the row
+          const faucetUrl = faucet.url?.trim();
+          if (!faucetUrl) continue;
+
+          const token = faucet.token ?? 'N/A';
+          const faucetDesc = faucet.description ?? 'Faucet';
+
+          tableBody.push(
+            `<tr>
             <td>${title}</td>
             <td>${c.chainType}</td>
             <td>${token}</td>
             <td><a href="${faucetUrl}" target="_blank">${faucetDesc}</a></td>
           </tr>`,
-        );
+          );
+        }
       }
     }
 

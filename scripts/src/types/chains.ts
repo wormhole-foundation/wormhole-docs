@@ -55,7 +55,7 @@ export interface ExtraDetails {
 	homepage?: string; // Url to the homepage of the chain
 	explorer?: SiteDescription[]; // urls to explorer sites
 	devDocs?: string;
-	faucet?: Faucet;
+	faucet?: Faucet | Faucet[];
 	contractSource?: string; // url to core contract
 	examples?: SiteDescription[];
 	testnet?: NetworkDescription;
