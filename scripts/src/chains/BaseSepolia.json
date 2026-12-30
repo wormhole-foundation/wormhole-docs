@@ -13,11 +13,18 @@
   ],
   "contractSource": "ethereum/contracts/bridge/Bridge.sol",
   "devDocs": "https://docs.base.org/",
-  "faucet": {
-    "url": "https://docs.base.org/docs/tools/network-faucets/",
-    "token": "ETH",
-    "description": "List of Faucets"
-  },
+  "faucet": [
+    {
+      "url": "https://docs.base.org/docs/tools/network-faucets/",
+      "token": "ETH",
+      "description": "List of Faucets"
+    },
+    {
+      "url": "https://faucet.circle.com/",
+      "token": "USDC",
+      "description": "Circle Faucet"
+    }
+  ],
   "products": {
     "tokenBridge": {
       "mainnet": false,
